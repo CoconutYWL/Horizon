@@ -19,7 +19,7 @@
     "default_profile": "ai-creator",
     "profile_settings": {
       "ai-creator": {
-        "threshold": 7.0,
+        "threshold": 5.5,
         "topic_dedup": true
       }
     }
@@ -103,6 +103,41 @@
       {
         "name": "crewAI Releases",
         "url": "https://github.com/crewAIInc/crewAI/releases.atom",
+        "enabled": true,
+        "category": "framework",
+        "profile": "ai-creator"
+      },
+      {
+        "name": "Cline Releases",
+        "url": "https://github.com/cline/cline/releases.atom",
+        "enabled": true,
+        "category": "framework",
+        "profile": "ai-creator"
+      },
+      {
+        "name": "Roo Code Releases",
+        "url": "https://github.com/RooVetGit/Roo-Code/releases.atom",
+        "enabled": true,
+        "category": "framework",
+        "profile": "ai-creator"
+      },
+      {
+        "name": "Dify Releases",
+        "url": "https://github.com/langgenius/dify/releases.atom",
+        "enabled": true,
+        "category": "framework",
+        "profile": "ai-creator"
+      },
+      {
+        "name": "OpenAI Agents Python Releases",
+        "url": "https://github.com/openai/openai-agents-python/releases.atom",
+        "enabled": true,
+        "category": "framework",
+        "profile": "ai-creator"
+      },
+      {
+        "name": "Pydantic AI Releases",
+        "url": "https://github.com/pydantic/pydantic-ai/releases.atom",
         "enabled": true,
         "category": "framework",
         "profile": "ai-creator"
