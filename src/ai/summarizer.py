@@ -213,6 +213,9 @@ class DailySummarizer:
         date: str,
         total_fetched: int,
         language: str = "en",
+        *,
+        executive_tldr: Optional[str] = None,
+        footer_markdown: Optional[str] = None,
     ) -> str:
         """Generate daily summary in Markdown format.
 
@@ -223,6 +226,8 @@ class DailySummarizer:
             date: Date string (YYYY-MM-DD)
             total_fetched: Total number of items fetched before filtering
             language: Output language, either "en" or "zh"
+            executive_tldr: Optional top-level TL;DR section body
+            footer_markdown: Optional trailing Markdown section
 
         Returns:
             str: Markdown formatted summary
@@ -230,12 +235,23 @@ class DailySummarizer:
         labels = LABELS.get(language, LABELS["en"])
 
         if not items:
-            return self._generate_empty_summary(date, total_fetched, labels)
+            return self._generate_empty_summary(
+                date,
+                total_fetched,
+                labels,
+                executive_tldr=executive_tldr,
+                footer_markdown=footer_markdown,
+            )
 
         header = (
             f"# {labels['header']} - {date}\n\n"
             f"> {labels['selected_items'].format(total=total_fetched, selected=len(items))}\n\n"
             "---\n\n"
+        )
+        tldr_section = (
+            f"## Executive TL;DR / 核心摘要\n\n{executive_tldr.strip()}\n\n---\n\n"
+            if executive_tldr and executive_tldr.strip()
+            else ""
         )
 
         toc_sections = []
@@ -271,7 +287,8 @@ class DailySummarizer:
             )
 
         toc = "\n\n".join(toc_sections) + "\n\n---\n\n"
-        return normalize_language(header + toc + "".join(body_sections), language)
+        footer = f"\n{footer_markdown.strip()}\n" if footer_markdown and footer_markdown.strip() else ""
+        return normalize_language(header + tldr_section + toc + "".join(body_sections) + footer, language)
 
     def generate_webhook_overview(
         self,
@@ -465,10 +482,30 @@ class DailySummarizer:
 
         return "\n".join(lines) + "\n\n"
 
-    def _generate_empty_summary(self, date: str, total_fetched: int, labels: dict) -> str:
+    def _generate_empty_summary(
+        self,
+        date: str,
+        total_fetched: int,
+        labels: dict,
+        *,
+        executive_tldr: Optional[str] = None,
+        footer_markdown: Optional[str] = None,
+    ) -> str:
         """Generate summary when no high-scoring items were found."""
+        tldr_section = (
+            f"## Executive TL;DR / 核心摘要\n\n{executive_tldr.strip()}\n\n---\n\n"
+            if executive_tldr and executive_tldr.strip()
+            else ""
+        )
+        footer = (
+            f"\n\n{footer_markdown.strip()}\n"
+            if footer_markdown and footer_markdown.strip()
+            else ""
+        )
         return (
             f"# {labels['header']} - {date}\n\n"
             f"> {labels['empty_analyzed'].format(total=total_fetched)}\n\n"
+            + tldr_section
             + labels["empty_body"]
+            + footer
         )

@@ -1,16 +1,24 @@
 {
   "id": "ai-creator",
-  "name": "AI Creator Radar",
-  "display_names": {"zh": "AI创作者雷达"},
+  "name": "AI Agent & MCP Security / Breaking Change Radar",
+  "display_names": {
+    "en": "AI Agent & MCP Security / Breaking Change Radar",
+    "zh": "AI Agent 与 MCP 生态安全漏洞及破坏性更新雷达"
+  },
   "match": "match.md",
   "analysis": "analysis.md",
+  "content": {
+    "analysis_max_chars": 4000,
+    "enrichment_max_chars": 12000,
+    "sampling": "prefix"
+  },
   "enrichment": {
     "prompt": "enrichment.md",
     "blocks": [
-      {"id": "summary", "type": "section", "tools": [], "primary": true},
-      {"id": "why_now", "type": "section", "tools": [], "optional": true},
-      {"id": "content_angle", "type": "section", "tools": [], "optional": true},
-      {"id": "community_discussion", "type": "section", "tools": [], "optional": true}
+      {"id": "affected_component", "type": "section", "tools": []},
+      {"id": "breaking_change_security_risk", "type": "section", "tools": []},
+      {"id": "action_required", "type": "section", "tools": []},
+      {"id": "source", "type": "section", "tools": []}
     ]
   }
 }

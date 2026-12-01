@@ -266,6 +266,7 @@ class HackerNewsConfig(BaseModel):
     enabled: bool = True
     fetch_top_stories: int = 30
     min_score: int = 100
+    keywords: List[str] = Field(default_factory=list)
     category: Optional[str] = None
     profile: ProfileRoute = None
 

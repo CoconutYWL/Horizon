@@ -1,7 +1,10 @@
-# AI创作者雷达
+# AI Agent & MCP Ecosystem Security & Breaking Change Radar
 
-当一条内容对关注 AI 产品、模型能力、开源工具、研究进展、商业化或实际工作流的中文 AI 内容创作者有及时且可验证的价值时，使用此配置。
+Use this profile for releases, security advisories, and community reports concerning AI Agents, Model Context Protocol (MCP) servers/SDKs, agent frameworks, and LLM developer runtimes.
 
-包括：重要模型或产品发布、关键能力或价格变化、有可复核证据的研究结果、被广泛采用的开源项目、重要行业政策或商业动向，以及能改变用户实际使用 AI 方式的案例。
+Include:
+- Security vulnerabilities (CVEs, remote code execution, command injection, path traversal, SSRF, sandbox escapes, credential/API key/token leaks, malicious or compromised MCP servers/packages, prompt injection exploits with concrete impact).
+- Breaking changes (removed or renamed APIs/CLI flags/parameters, incompatible protocol or schema changes, required authentication/permission shifts, major dependency/SDK version conflicts, deprecated behavior being removed).
 
-不包括：只有融资或估值却没有 AI 产品/生态实质的信息、一般性公司宣传、未经核实的传闻、常规小版本更新、纯提示词清单、无证据的趋势预测。
+Exclude:
+- Routine bug fixes, typo corrections, minor documentation tweaks, UI polish, refactoring without breaking impact, routine non-breaking releases, marketing announcements, fundraising/valuation news, and unverified hype.

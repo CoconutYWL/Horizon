@@ -3,11 +3,11 @@ layout: default
 title: Home
 ---
 
-# Horizon
+# AI Agent & MCP Security Radar
 
 <div id="lang-zh" class="lang-section" markdown="1">
 
-欢迎来到 [Horizon](https://github.com/thysrael/Horizon)，一个 AI 驱动的信息聚合系统。
+欢迎来到 **AI Agent 与 MCP 生态安全漏洞及破坏性更新雷达**（基于 [Horizon](https://github.com/CoconutYWL/Horizon) 自动生成）。每日自动追踪 MCP 协议、主流 Agent 框架与 GitHub 安全公告的高危漏洞及破坏性变更。
 
 ## 文档
 
@@ -32,7 +32,7 @@ title: Home
 
 <div id="lang-en" class="lang-section" markdown="1">
 
-Welcome to [Horizon](https://github.com/thysrael/Horizon), an AI-driven information aggregation system.
+Welcome to **AI Agent & MCP Security & Breaking Change Radar** (powered by [Horizon](https://github.com/CoconutYWL/Horizon)). Automated daily briefings tracking critical CVEs, credential leaks, sandbox escapes, and breaking changes across MCP and AI Agent ecosystems.
 
 ## Documentation
 

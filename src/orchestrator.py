@@ -35,6 +35,7 @@ from .ai.analyzer import ContentAnalyzer
 from .ai.summarizer import DailySummarizer
 from .ai.enricher import ContentEnricher, EnrichmentBatchResult
 from .ai.tokens import get_usage_snapshot
+from .ai.utils import parse_json_response
 from .processing import ProfileRegistry
 from .processing.content import COMMENTS_MARKER, split_content
 from .processing.tools import ToolRegistry
@@ -320,6 +321,13 @@ class HorizonOrchestrator:
 
             # 7. Generate and save daily summaries for each configured language
             today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+            radar_mode = self._is_security_radar_mode(important_items)
+            executive_tldr = (
+                await self._generate_executive_tldr(important_items, today)
+                if radar_mode
+                else None
+            )
+            footer_markdown = self._RADAR_FOOTER_MARKDOWN if radar_mode else None
             for lang in self.config.ai.languages:
                 language_items = [
                     item for item in important_items
@@ -329,7 +337,14 @@ class HorizonOrchestrator:
                     profile_names=self.profiles.names,
                     profile_order=self.config.digest.profile_order,
                 )
-                summary = await summarizer.generate_summary(language_items, today, len(all_items), language=lang)
+                summary = await summarizer.generate_summary(
+                    language_items,
+                    today,
+                    len(all_items),
+                    language=lang,
+                    executive_tldr=executive_tldr,
+                    footer_markdown=footer_markdown,
+                )
 
                 # Save to data/summaries/
                 summary_path = self.storage.save_daily_summary(today, summary, language=lang)
@@ -347,11 +362,16 @@ class HorizonOrchestrator:
 
                     dest_path = safe_output_path(posts_dir, post_filename)
 
+                    post_title = (
+                        f"AI Agent & MCP Security Radar: {today} ({lang.upper()})"
+                        if radar_mode
+                        else f"Horizon Summary: {today} ({lang.upper()})"
+                    )
                     # Add Jekyll front matter
                     front_matter = (
                         "---\n"
                         "layout: default\n"
-                        f"title: \"Horizon Summary: {today} ({lang.upper()})\"\n"
+                        f"title: \"{post_title}\"\n"
                         f"date: {today}\n"
                         f"lang: {lang}\n"
                         "---\n\n"
@@ -437,6 +457,64 @@ class HorizonOrchestrator:
                 )
 
             raise
+
+    _RADAR_FOOTER_MARKDOWN = (
+        "---\n\n"
+        "## Isolated Deployment & AI Security Gateway / 隔离部署与安全网关推荐\n\n"
+        "> **[Recommended / 推荐位预留]** Running AI Agents or third-party MCP servers in production? "
+        "Isolate execution inside dedicated sandboxes/containers and enforce an AI Security Gateway for "
+        "secret isolation, prompt-injection filtering, and outbound tool auditing. "
+        "*(Sponsor / affiliate link slot reserved)*\n>\n"
+        "> 在生产环境运行 AI Agent 或第三方 MCP Server 时，建议将运行时隔离在独立沙箱或容器中，"
+        "并接入具备凭证隔离、提示词注入拦截与出站审计能力的 AI 安全网关。*（后续推广链接预留位）*"
+    )
+
+    def _is_security_radar_mode(self, items: List[ContentItem]) -> bool:
+        if self.config.processing.default_profile == "ai-creator":
+            return True
+        return any(
+            item.processing and item.processing.classification.profile == "ai-creator"
+            for item in items
+        )
+
+    async def _generate_executive_tldr(self, items: List[ContentItem], date: str) -> str:
+        if not items:
+            return (
+                "No critical CVEs, credential leaks, or breaking changes scored >= 7.0 in the monitored AI Agent & MCP feeds today.\n\n"
+                "今日所监控的 AI Agent 与 MCP 官方更新流中，暂无评分达到 7.0 及以上的高危安全漏洞或破坏性更新。"
+            )
+
+        top_items = items[:5]
+        bullets = []
+        for item in top_items:
+            analysis = item.processing.analysis if item.processing else None
+            score = analysis.score if analysis and analysis.score is not None else "?"
+            summary = analysis.summary if analysis else item.title
+            bullets.append(f"- [{score}/10] {item.title}: {summary}")
+
+        fallback = (
+            f"Today's top {len(top_items)} critical AI Agent & MCP alerts ({date}) highlight: "
+            + "; ".join(item.title for item in top_items[:3])
+            + ".\n\n"
+            + f"今日共有 {len(items)} 条评分达到 7.0 及以上的高危安全公告或破坏性更新，重点关注："
+            + "、".join(item.title for item in top_items[:3])
+            + "。"
+        )
+        try:
+            system = (
+                "You are a security radar editor. Summarize the day's most severe AI Agent & MCP "
+                "security risks and breaking changes in 2-3 concise sentences in English first, "
+                "followed by 2-3 concise sentences in Simplified Chinese. "
+                'Return valid JSON only: {"tldr": "<English summary>\\n\\n<Chinese summary>"}.'
+            )
+            user = f"Date: {date}\nTop alerts:\n" + "\n".join(bullets)
+            raw = await self.ai_client.complete(system=system, user=user, max_tokens=512)
+            parsed = parse_json_response(raw)
+            if isinstance(parsed, dict) and isinstance(parsed.get("tldr"), str) and parsed["tldr"].strip():
+                return parsed["tldr"].strip()
+        except Exception:
+            pass
+        return fallback
 
     def _determine_time_window(self, force_hours: Optional[int] = None) -> datetime:
         hours = force_hours if force_hours is not None else self.config.collection.time_window_hours

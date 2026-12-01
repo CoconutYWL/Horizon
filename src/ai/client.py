@@ -239,6 +239,8 @@ class OpenAIClient(AIClient):
     """Client for OpenAI-compatible APIs."""
 
     _BASE_URL_ENVS = {
+        "openai": ("OPENAI_BASE_URL",),
+        "deepseek": ("OPENAI_BASE_URL", "DEEPSEEK_BASE_URL"),
         "ollama": (
             "HORIZON_OLLAMA_BASE_URL",
             "OLLAMA_BASE_URL",

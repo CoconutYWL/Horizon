@@ -1,213 +1,167 @@
 {
   "ai": {
     "provider": "deepseek",
-    "model": "deepseek-v4-flash",
-    "base_url": "https://api.deepseek.com",
-    "api_key_env": "DEEPSEEK_API_KEY",
+    "model": "deepseek-chat",
+    "base_url": null,
+    "api_key_env": "OPENAI_API_KEY",
     "temperature": 0.3,
     "max_tokens": 8192,
     "throttle_sec": 1,
     "languages": [
-      "zh",
-      "en"
+      "en",
+      "zh"
     ],
     "analysis_concurrency": 5,
     "enrichment_concurrency": 5
   },
   "processing": {
     "profiles_dir": "profiles",
-    "default_profile": "tech-news",
+    "default_profile": "ai-creator",
     "profile_settings": {
-      "tech-news": {
-        "threshold": 7.0,
-        "topic_dedup": true
-      },
-      "tech-blog": {
-        "threshold": 4.0,
-        "topic_dedup": false
-      },
-      "finance-news": {
+      "ai-creator": {
         "threshold": 7.0,
         "topic_dedup": true
       }
     }
   },
   "sources": {
-    "github": [
-      {
-        "type": "user_events",
-        "username": "karpathy",
-        "enabled": true,
-        "profile": "tech-news"
-      },
-      {
-        "type": "repo_releases",
-        "owner": "vllm-project",
-        "repo": "vllm",
-        "enabled": true,
-        "profile": "tech-news"
-      },
-      {
-        "type": "repo_releases",
-        "owner": "sgl-project",
-        "repo": "sglang",
-        "enabled": true,
-        "profile": "tech-news"
-      },
-      {
-        "type": "repo_releases",
-        "owner": "triton-lang",
-        "repo": "triton",
-        "enabled": true,
-        "profile": "tech-news"
-      }
-    ],
+    "github": [],
     "hackernews": {
       "enabled": true,
-      "fetch_top_stories": 30,
-      "min_score": 150,
-      "profile": "tech-news"
+      "fetch_top_stories": 100,
+      "min_score": 30,
+      "keywords": [
+        "MCP",
+        "Model Context Protocol",
+        "AI Agent",
+        "Claude Code",
+        "LangGraph",
+        "prompt injection",
+        "CVE",
+        "breaking change"
+      ],
+      "category": "community",
+      "profile": "ai-creator"
     },
     "rss": [
       {
-        "name": "Simon Willison",
-        "url": "https://simonwillison.net/atom/everything/",
+        "name": "MCP Servers Releases",
+        "url": "https://github.com/modelcontextprotocol/servers/releases.atom",
         "enabled": true,
-        "category": "ai-tools",
-        "profile": "tech-news"
+        "category": "protocol",
+        "profile": "ai-creator"
       },
       {
-        "name": "vLLM Blog",
-        "url": "https://vllm.ai/blog/rss.xml",
+        "name": "MCP Python SDK Releases",
+        "url": "https://github.com/modelcontextprotocol/python-sdk/releases.atom",
         "enabled": true,
-        "category": "llm-inference",
-        "profile": "tech-blog",
-        "content_extractor": "trafilatura"
+        "category": "protocol",
+        "profile": "ai-creator"
       },
       {
-        "name": "Sean Goedecke",
-        "url": "https://www.seangoedecke.com/rss.xml",
+        "name": "MCP TypeScript SDK Releases",
+        "url": "https://github.com/modelcontextprotocol/typescript-sdk/releases.atom",
         "enabled": true,
-        "category": "software-engineering",
-        "profile": "tech-blog",
-        "content_extractor": "trafilatura"
+        "category": "protocol",
+        "profile": "ai-creator"
       },
       {
-        "name": "CNBC Finance",
-        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+        "name": "Claude Code Releases",
+        "url": "https://github.com/anthropics/claude-code/releases.atom",
         "enabled": true,
-        "category": "finance",
-        "profile": "finance-news",
-        "content_extractor": "trafilatura"
+        "category": "framework",
+        "profile": "ai-creator"
       },
       {
-        "name": "GitHub Trending - Daily",
-        "url": "https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml",
+        "name": "LangGraph Releases",
+        "url": "https://github.com/langchain-ai/langgraph/releases.atom",
         "enabled": true,
-        "category": "github-trending",
-        "profile": "tech-news"
+        "category": "framework",
+        "profile": "ai-creator"
       },
       {
-        "name": "Semianalysis",
-        "url": "https://newsletter.semianalysis.com/feed",
+        "name": "LlamaIndex Releases",
+        "url": "https://github.com/run-llama/llama_index/releases.atom",
         "enabled": true,
-        "category": "semiconductors",
-        "profile": "tech-news"
+        "category": "framework",
+        "profile": "ai-creator"
       },
       {
-        "name": "LWN.net",
-        "url": "https://lwn.net/headlines/full_text?key=${LWN_KEY}",
+        "name": "n8n Releases",
+        "url": "https://github.com/n8n-io/n8n/releases.atom",
         "enabled": true,
-        "category": "linux-kernel",
-        "profile": "tech-news"
+        "category": "framework",
+        "profile": "ai-creator"
+      },
+      {
+        "name": "OpenHands Releases",
+        "url": "https://github.com/All-Hands-AI/OpenHands/releases.atom",
+        "enabled": true,
+        "category": "framework",
+        "profile": "ai-creator"
+      },
+      {
+        "name": "crewAI Releases",
+        "url": "https://github.com/crewAIInc/crewAI/releases.atom",
+        "enabled": true,
+        "category": "framework",
+        "profile": "ai-creator"
+      },
+      {
+        "name": "GitHub Security Advisories",
+        "url": "https://github.com/advisories.atom",
+        "enabled": true,
+        "category": "security",
+        "profile": "ai-creator"
       }
     ],
     "reddit": {
-      "enabled": true,
-      "subreddits": [
-        {
-          "subreddit": "MachineLearning",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 60,
-          "profile": "tech-news"
-        },
-        {
-          "subreddit": "LocalLLaMA",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 60,
-          "profile": "tech-news"
-        }
-      ],
+      "enabled": false,
+      "subreddits": [],
       "users": [],
-      "fetch_comments": 10
+      "fetch_comments": 5
     },
     "telegram": {
-      "enabled": true,
-      "channels": [
-        {
-          "channel": "zaihuapd",
-          "enabled": true,
-          "fetch_limit": 20,
-          "profile": ["tech-news", "finance-news"]
-        }
-      ]
+      "enabled": false,
+      "channels": []
     }
   },
   "collection": {
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": null,
+    "max_items": 20,
     "profile_order": [
-      "tech-news",
-      "tech-blog",
-      "finance-news"
+      "ai-creator"
     ],
-    "category_groups": {},
-    "default_group": "other",
-    "default_group_limit": null
-  },
-  "webhook": {
-    "enabled": true,
-    "url_env": "HORIZON_WEBHOOK_URL",
-    "delivery": "summary_and_items",
-    "overview_position": "last",
-    "platform": "feishu",
-    "layout": "collapsible",
-    "fallback_layout": "markdown",
-    "languages": [
-      "zh"
-    ],
-    "request_body": {
-      "msg_type": "interactive",
-      "card": {
-        "schema": "2.0",
-        "config": {
-          "wide_screen_mode": true
-        },
-        "header": {
-          "title": {
-            "tag": "plain_text",
-            "content": "#{message_title}"
-          },
-          "template": "blue"
-        },
-        "body": {
-          "elements": [
-            {
-              "tag": "markdown",
-              "content": "#{summary}"
-            }
-          ]
-        }
+    "category_groups": {
+      "protocol": {
+        "name": "Protocol & MCP SDKs",
+        "limit": 8,
+        "categories": [
+          "protocol"
+        ]
+      },
+      "framework": {
+        "name": "Agent Frameworks & Runtimes",
+        "limit": 8,
+        "categories": [
+          "framework"
+        ]
+      },
+      "security": {
+        "name": "Security Advisories",
+        "limit": 8,
+        "categories": [
+          "security"
+        ]
       }
     },
-    "headers": ""
+    "default_group": "other",
+    "default_group_limit": 4
+  },
+  "webhook": {
+    "enabled": false,
+    "url_env": "HORIZON_WEBHOOK_URL"
   }
 }

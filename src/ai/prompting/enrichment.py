@@ -80,7 +80,7 @@ def block_prompt(
 
 # Target language
 
-Write the complete artifact in {target_language_instruction(language)}.
+Write the complete artifact in {target_language_instruction(language)}, unless the profile policy above explicitly specifies a bilingual side-by-side format.
 
 # Grounding rules
 
@@ -119,7 +119,7 @@ def artifact_prompt(
 
 # Target language
 
-Write the complete artifact in {target_language_instruction(language)}.
+Write the complete artifact in {target_language_instruction(language)}, unless the profile policy above explicitly specifies a bilingual side-by-side format.
 
 # Grounding rules
 

@@ -469,3 +469,25 @@ def test_generate_summary_preserves_normal_http_links():
     assert "[Important Item 1](https://example.com/items/1)" in result
     assert "[Discussion](https://example.com/discuss?id=1#comments)" in result
     assert 'href="https://docs.example.com/path?q=one&amp;lang=en"' in result
+
+
+def test_generate_summary_renders_executive_tldr_and_footer_when_provided():
+    summarizer = DailySummarizer()
+    item = _make_item(1)
+
+    result = _run_async(
+        summarizer.generate_summary(
+            [item],
+            date="2026-12-01",
+            total_fetched=5,
+            language="en",
+            executive_tldr="Critical MCP CVE discovered.\n\n发现高危 MCP 漏洞。",
+            footer_markdown="---\n\n## Security Gateway\n\nRecommended slot.",
+        )
+    )
+
+    assert "## Executive TL;DR / 核心摘要" in result
+    assert "Critical MCP CVE discovered." in result
+    assert "## Security Gateway" in result
+    assert result.index("## Executive TL;DR / 核心摘要") < result.index("### [Important Item 1]")
+    assert result.index("### [Important Item 1]") < result.index("## Security Gateway")

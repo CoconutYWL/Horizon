@@ -61,8 +61,28 @@ class HackerNewsScraper(BaseScraper):
             return []
         if datetime.fromtimestamp(story["time"], tz=timezone.utc) < since:
             return []
+        if not self._matches_keywords(story):
+            return []
         comments = await self._fetch_comments(story.get("kids", [])[:TOP_COMMENTS_LIMIT])
         return [self._parse_story(story, comments)]
+
+    def _matches_keywords(self, story: dict) -> bool:
+        """Return True if no keywords are configured or at least one matches."""
+        raw_keywords = self.config.get("keywords") or []
+        keywords = [
+            kw.strip().lower()
+            for kw in raw_keywords
+            if isinstance(kw, str) and kw.strip()
+        ]
+        if not keywords:
+            return True
+        haystack_parts = [
+            unescape(story.get("title", "")),
+            _html_text(story["text"]) if story.get("text") else "",
+            story.get("url", ""),
+        ]
+        haystack = "\n".join(haystack_parts).lower()
+        return any(kw in haystack for kw in keywords)
 
     async def _fetch_story(self, story_id: int) -> Optional[dict]:
         response = await self.client.get(f"{self.base_url}/item/{story_id}.json")
