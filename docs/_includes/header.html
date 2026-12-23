@@ -1,0 +1,88 @@
+<header class="site-header" id="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="{{ '/' | relative_url }}">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="28" height="28" rx="7" fill="currentColor" fill-opacity="0.1"/>
+          <circle cx="14" cy="14" r="9.2" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.35"/>
+          <circle cx="14" cy="14" r="5.2" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.7"/>
+          <path d="M14 14L20.5 7.5" stroke="#f97316" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="14" cy="14" r="2" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-title">AI Agent &amp; MCP Security Radar</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+      <a class="nav-link{% if page.url == '/' or page.url == '/index.html' %} is-active{% endif %}"
+         href="{{ '/' | relative_url }}"
+         {% if page.url == '/' or page.url == '/index.html' %}aria-current="page"{% endif %}
+         data-zh="雷达首页" data-en="Radar">雷达首页</a>
+      <a class="nav-link{% if page.url contains '/configuration' %} is-active{% endif %}"
+         href="{{ '/configuration.html' | relative_url }}"
+         {% if page.url contains '/configuration' %}aria-current="page"{% endif %}
+         data-zh="配置" data-en="Config">配置</a>
+      <a class="nav-link{% if page.url contains '/scrapers' %} is-active{% endif %}"
+         href="{{ '/scrapers.html' | relative_url }}"
+         {% if page.url contains '/scrapers' %}aria-current="page"{% endif %}
+         data-zh="采集器" data-en="Scrapers">采集器</a>
+      <a class="nav-link{% if page.url contains '/scoring' %} is-active{% endif %}"
+         href="{{ '/scoring.html' | relative_url }}"
+         {% if page.url contains '/scoring' %}aria-current="page"{% endif %}
+         data-zh="评分" data-en="Scoring">评分</a>
+      <a class="nav-link{% if page.url contains '/profiles' %} is-active{% endif %}"
+         href="{{ '/profiles.html' | relative_url }}"
+         {% if page.url contains '/profiles' %}aria-current="page"{% endif %}
+         data-zh="Profiles" data-en="Profiles">Profiles</a>
+    </nav>
+
+    <div class="site-controls">
+      <div class="lang-toggle" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">中文</button>
+        <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+
+      <button type="button" class="icon-btn theme-toggle" id="theme-toggle"
+              aria-label="Toggle color theme" title="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+
+      <a class="icon-btn rss-nav-link" id="nav-rss-link"
+         href="{{ '/feed-zh.xml' | relative_url }}"
+         data-href-zh="{{ '/feed-zh.xml' | relative_url }}"
+         data-href-en="{{ '/feed-en.xml' | relative_url }}"
+         aria-label="RSS Feed" title="RSS Feed">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 11a9 9 0 0 1 9 9"/>
+          <path d="M4 4a16 16 0 0 1 16 16"/>
+          <circle cx="5" cy="19" r="1.5" fill="currentColor"/>
+        </svg>
+      </a>
+
+      <a class="icon-btn github-nav-link" href="https://github.com/CoconutYWL/Horizon" target="_blank" rel="noopener noreferrer"
+         aria-label="GitHub Repository" title="GitHub: CoconutYWL/Horizon">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+        </svg>
+      </a>
+
+      <button type="button" class="icon-btn menu-toggle" id="menu-toggle"
+              aria-label="Toggle navigation menu" aria-controls="site-nav" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
