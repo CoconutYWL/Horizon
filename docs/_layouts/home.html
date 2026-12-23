@@ -106,7 +106,7 @@ is_home: true
               {% assign post_excerpt = post.content | strip_html | normalize_whitespace %}
             {% endif %}
             {% assign post_excerpt = post_excerpt | truncate: 130 %}
-            {% assign post_search = post.content | strip_html | normalize_whitespace | truncate: 480 %}
+            {% assign post_search = post.content | strip_html | normalize_whitespace | truncate: 3000 %}
             <a class="archive-card"
                href="{{ post.url | relative_url }}"
                data-archive-card
@@ -261,7 +261,7 @@ is_home: true
               {% assign post_excerpt = post.content | strip_html | normalize_whitespace %}
             {% endif %}
             {% assign post_excerpt = post_excerpt | truncate: 130 %}
-            {% assign post_search = post.content | strip_html | normalize_whitespace | truncate: 480 %}
+            {% assign post_search = post.content | strip_html | normalize_whitespace | truncate: 3000 %}
             <a class="archive-card"
                href="{{ post.url | relative_url }}"
                data-archive-card

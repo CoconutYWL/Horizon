@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title and page.title != 'Home' %}{{ page.title | escape }} · {% endif %}{{ site.title }}</title>
+  <title>{% if page.title and page.title != 'Home' %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
   <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}">
   {% include head-custom.html %}
 </head>
-<body class="{% if page.layout == 'home' or page.is_home %}is-home{% elsif page.date %}is-post{% else %}is-doc{% endif %}">
+<body class="{% if page.layout == 'home' or layout.is_home %}is-home{% elsif page.date %}is-post{% else %}is-doc{% endif %}">
   <a class="skip-link" href="#main-content" data-zh="跳至正文" data-en="Skip to content">跳至正文</a>
   {% include header.html %}
 
   <main id="main-content" class="site-main">
-    {% if page.layout == 'home' or page.is_home %}
+    {% if page.layout == 'home' or layout.is_home %}
       {{ content }}
     {% else %}
       <div class="doc-container">

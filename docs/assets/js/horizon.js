@@ -27,7 +27,7 @@
     var container = document.querySelector('.article-body') || document.querySelector('.main-content');
     if (!container) return;
 
-    var targets = container.querySelectorAll('h2, h3, li');
+    var targets = container.querySelectorAll('h2, h3, li, p');
     targets.forEach(function (el) {
       var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
       var textNodes = [];
@@ -162,7 +162,10 @@
   function switchArticleLang(lang) {
     var path = window.location.pathname;
     var hash = window.location.hash || '';
-    var search = window.location.search || '';
+    var params = new URLSearchParams(window.location.search || '');
+    params.delete('lang');
+    var query = params.toString();
+    var search = query ? '?' + query : '';
     var target = null;
 
     if (lang === 'en') {
@@ -186,6 +189,20 @@
     return false;
   }
 
+  /** Remove the lang query param from the current URL without reloading */
+  function removeLangQueryParam() {
+    try {
+      var params = new URLSearchParams(window.location.search || '');
+      if (!params.has('lang')) return;
+      params.delete('lang');
+      var query = params.toString();
+      var nextUrl = window.location.pathname + (query ? '?' + query : '') + (window.location.hash || '');
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', nextUrl);
+      }
+    } catch (e) { /* noop */ }
+  }
+
   /** Set up bilingual language switcher */
   function setupLanguageToggle() {
     var currentLang = root.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
@@ -200,8 +217,12 @@
         var enSection = document.getElementById('lang-en');
         if (zhSection && enSection) {
           applyLangChrome(lang);
-        } else if (!switchArticleLang(lang)) {
+          removeLangQueryParam();
+        } else if (switchArticleLang(lang)) {
+          return;
+        } else {
           applyLangChrome(lang);
+          removeLangQueryParam();
         }
       });
     });
