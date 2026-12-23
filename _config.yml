@@ -1,4 +1,3 @@
-theme: jekyll-theme-cayman
 title: AI Agent & MCP Security Radar
 description: Daily bilingual radar for AI Agent & MCP ecosystem security vulnerabilities and breaking changes
 baseurl: "/Horizon" # the subpath of your site, e.g. /blog
@@ -18,6 +17,5 @@ exclude:
 defaults:
   - scope:
       path: ""
-      type: "posts"
     values:
       layout: "default"
