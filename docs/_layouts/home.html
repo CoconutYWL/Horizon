@@ -1,0 +1,320 @@
+---
+layout: default
+is_home: true
+---
+{% assign zh_posts = site.posts | where: "lang", "zh" %}
+{% assign en_posts = site.posts | where: "lang", "en" %}
+{% assign latest_zh = zh_posts.first %}
+{% assign latest_en = en_posts.first %}
+
+<div class="dashboard-container">
+  <div id="lang-zh" class="lang-section">
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>每日自动更新 · 08:00 CST</span>
+      </div>
+      <h1 class="hero-title">AI Agent 与 MCP 生态安全漏洞及破坏性更新雷达</h1>
+      <p class="hero-subtitle">
+        持续追踪 MCP 协议、主流 Agent 框架与 GitHub 安全公告中的高危 CVE、凭证泄露、沙箱逃逸及破坏性变更，提供双语结构化研判与 0–10 风险评分。
+      </p>
+      <div class="coverage-tags" aria-label="监控覆盖维度">
+        <span class="coverage-tag">MCP 协议 &amp; SDK</span>
+        <span class="coverage-tag">Agent 框架 × 11</span>
+        <span class="coverage-tag">GitHub 安全公告</span>
+        <span class="coverage-tag">Hacker News</span>
+        <span class="coverage-tag">中英双语</span>
+        <span class="coverage-tag">评分阈值 ≥ 5.5</span>
+      </div>
+      <div class="hero-actions">
+        {% if latest_zh %}
+          <a class="btn btn-primary" href="{{ latest_zh.url | relative_url }}">阅读最新一期 ({{ latest_zh.date | date: "%Y-%m-%d" }}) →</a>
+        {% endif %}
+        <a class="btn btn-ghost" href="{{ '/feed-zh.xml' | relative_url }}">RSS 中文</a>
+        <a class="btn btn-ghost" href="{{ '/feed-en.xml' | relative_url }}">RSS EN</a>
+        <a class="btn btn-ghost" href="{{ '/feed.xml' | relative_url }}">Atom 全量</a>
+      </div>
+    </section>
+
+    <section class="dashboard-section" aria-labelledby="latest-zh-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="latest-zh-heading">最新一期焦点</h2>
+        {% if latest_zh %}
+          <span class="section-meta">{{ latest_zh.date | date: "%Y-%m-%d" }} · 中文版</span>
+        {% endif %}
+      </div>
+      {% if latest_zh %}
+        {% assign latest_zh_date = latest_zh.date | date: "%Y-%m-%d" %}
+        {% assign latest_zh_excerpt = latest_zh.excerpt | strip_html | normalize_whitespace %}
+        {% if latest_zh_excerpt == "" %}
+          {% assign latest_zh_excerpt = latest_zh.content | strip_html | normalize_whitespace %}
+        {% endif %}
+        {% assign latest_zh_excerpt = latest_zh_excerpt | truncate: 240 %}
+        <article class="spotlight-card">
+          <div class="spotlight-top">
+            <span class="pill pill-accent">最新日报</span>
+            <time class="spotlight-date" datetime="{{ latest_zh_date }}">{{ latest_zh_date }}</time>
+          </div>
+          <h3 class="spotlight-title">
+            <a href="{{ latest_zh.url | relative_url }}">{{ latest_zh.title | default: latest_zh_date }}</a>
+          </h3>
+          {% if latest_zh_excerpt and latest_zh_excerpt != "" %}
+            <p class="spotlight-excerpt">{{ latest_zh_excerpt }}</p>
+          {% endif %}
+          <div class="spotlight-footer">
+            <a class="spotlight-cta" href="{{ latest_zh.url | relative_url }}">查看完整安全研判 <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      {% else %}
+        <div class="empty-state">
+          <p>暂无已发布的中文安全日报，每日 CI 运行完成后将自动展示。</p>
+        </div>
+      {% endif %}
+    </section>
+
+    <section class="dashboard-section" aria-labelledby="archive-zh-heading" data-archive-section>
+      <div class="section-header">
+        <h2 class="section-title" id="archive-zh-heading">历史归档</h2>
+        <span class="section-meta" data-archive-count data-total="{{ zh_posts | size }}">共 {{ zh_posts | size }} 期</span>
+      </div>
+
+      {% if zh_posts.size > 0 %}
+        <div class="archive-toolbar">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input type="search" class="archive-search" data-archive-search placeholder="按日期或关键词筛选（如 2026-12、MCP、LangGraph）..." aria-label="筛选历史中文日报">
+            <button type="button" class="search-clear" data-search-clear aria-label="清除筛选" hidden>×</button>
+          </div>
+          <div class="filter-chips" role="group" aria-label="快捷关键词筛选">
+            <button type="button" class="filter-chip is-active" data-filter-chip="">全部</button>
+            <button type="button" class="filter-chip" data-filter-chip="mcp">MCP</button>
+            <button type="button" class="filter-chip" data-filter-chip="claude code">Claude Code</button>
+            <button type="button" class="filter-chip" data-filter-chip="langgraph">LangGraph</button>
+            <button type="button" class="filter-chip" data-filter-chip="pydantic-ai">pydantic-ai</button>
+            <button type="button" class="filter-chip" data-filter-chip="cve">CVE</button>
+          </div>
+        </div>
+
+        <div class="archive-grid" data-archive-grid>
+          {% for post in zh_posts limit:60 %}
+            {% assign post_date = post.date | date: "%Y-%m-%d" %}
+            {% assign post_excerpt = post.excerpt | strip_html | normalize_whitespace %}
+            {% if post_excerpt == "" %}
+              {% assign post_excerpt = post.content | strip_html | normalize_whitespace %}
+            {% endif %}
+            {% assign post_excerpt = post_excerpt | truncate: 130 %}
+            {% assign post_search = post.content | strip_html | normalize_whitespace | truncate: 480 %}
+            <a class="archive-card"
+               href="{{ post.url | relative_url }}"
+               data-archive-card
+               data-date="{{ post_date }}"
+               data-search="{{ post_date }} {{ post.title | escape }} {{ post_search | escape }}">
+              <div class="archive-card-top">
+                <time class="archive-date" datetime="{{ post_date }}">{{ post_date }}</time>
+                {% if forloop.first %}
+                  <span class="pill pill-accent-soft">最新</span>
+                {% else %}
+                  <span class="archive-arrow" aria-hidden="true">→</span>
+                {% endif %}
+              </div>
+              <h3 class="archive-title">{{ post.title | default: post_date }}</h3>
+              {% if post_excerpt and post_excerpt != "" %}
+                <p class="archive-excerpt">{{ post_excerpt }}</p>
+              {% endif %}
+            </a>
+          {% endfor %}
+        </div>
+
+        <div class="empty-state" data-archive-empty hidden>
+          <p>未找到匹配的中文日报，试试其他日期或关键词。</p>
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <p>暂无归档内容。</p>
+        </div>
+      {% endif %}
+    </section>
+
+    <section class="dashboard-section" aria-labelledby="docs-zh-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="docs-zh-heading">系统文档</h2>
+      </div>
+      <div class="docs-grid">
+        <a class="doc-card" href="{{ '/configuration.html' | relative_url }}">
+          <h3>配置指南</h3>
+          <p>AI 提供商、信息源、过滤规则与环境变量替换</p>
+        </a>
+        <a class="doc-card" href="{{ '/scrapers.html' | relative_url }}">
+          <h3>信息源采集器</h3>
+          <p>GitHub、Hacker News、RSS 与 Reddit 采集机制</p>
+        </a>
+        <a class="doc-card" href="{{ '/scoring.html' | relative_url }}">
+          <h3>评分系统</h3>
+          <p>AI 内容分析流程与 0–10 分风险评级标准</p>
+        </a>
+        <a class="doc-card" href="{{ '/profiles.html' | relative_url }}">
+          <h3>Profiles 规范</h3>
+          <p>自定义筛选、评分与双语报告生成规则</p>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <div id="lang-en" class="lang-section">
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Auto-updated Daily · 00:00 UTC</span>
+      </div>
+      <h1 class="hero-title">AI Agent &amp; MCP Security &amp; Breaking Change Radar</h1>
+      <p class="hero-subtitle">
+        Automated daily briefings tracking critical CVEs, credential leaks, sandbox escapes, and breaking changes across MCP protocols, major AI Agent frameworks, and GitHub Security Advisories.
+      </p>
+      <div class="coverage-tags" aria-label="Monitoring coverage">
+        <span class="coverage-tag">MCP Protocol &amp; SDKs</span>
+        <span class="coverage-tag">11 Agent Frameworks</span>
+        <span class="coverage-tag">GitHub Advisories</span>
+        <span class="coverage-tag">Hacker News</span>
+        <span class="coverage-tag">Bilingual ZH / EN</span>
+        <span class="coverage-tag">Threshold ≥ 5.5</span>
+      </div>
+      <div class="hero-actions">
+        {% if latest_en %}
+          <a class="btn btn-primary" href="{{ latest_en.url | relative_url }}">Read Latest ({{ latest_en.date | date: "%Y-%m-%d" }}) →</a>
+        {% endif %}
+        <a class="btn btn-ghost" href="{{ '/feed-en.xml' | relative_url }}">RSS English</a>
+        <a class="btn btn-ghost" href="{{ '/feed-zh.xml' | relative_url }}">RSS 中文</a>
+        <a class="btn btn-ghost" href="{{ '/feed.xml' | relative_url }}">Atom All</a>
+      </div>
+    </section>
+
+    <section class="dashboard-section" aria-labelledby="latest-en-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="latest-en-heading">Latest Briefing</h2>
+        {% if latest_en %}
+          <span class="section-meta">{{ latest_en.date | date: "%Y-%m-%d" }} · English</span>
+        {% endif %}
+      </div>
+      {% if latest_en %}
+        {% assign latest_en_date = latest_en.date | date: "%Y-%m-%d" %}
+        {% assign latest_en_excerpt = latest_en.excerpt | strip_html | normalize_whitespace %}
+        {% if latest_en_excerpt == "" %}
+          {% assign latest_en_excerpt = latest_en.content | strip_html | normalize_whitespace %}
+        {% endif %}
+        {% assign latest_en_excerpt = latest_en_excerpt | truncate: 240 %}
+        <article class="spotlight-card">
+          <div class="spotlight-top">
+            <span class="pill pill-accent">Latest Issue</span>
+            <time class="spotlight-date" datetime="{{ latest_en_date }}">{{ latest_en_date }}</time>
+          </div>
+          <h3 class="spotlight-title">
+            <a href="{{ latest_en.url | relative_url }}">{{ latest_en.title | default: latest_en_date }}</a>
+          </h3>
+          {% if latest_en_excerpt and latest_en_excerpt != "" %}
+            <p class="spotlight-excerpt">{{ latest_en_excerpt }}</p>
+          {% endif %}
+          <div class="spotlight-footer">
+            <a class="spotlight-cta" href="{{ latest_en.url | relative_url }}">Open full briefing <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      {% else %}
+        <div class="empty-state">
+          <p>No English briefings published yet. New issues will appear automatically after daily CI runs.</p>
+        </div>
+      {% endif %}
+    </section>
+
+    <section class="dashboard-section" aria-labelledby="archive-en-heading" data-archive-section>
+      <div class="section-header">
+        <h2 class="section-title" id="archive-en-heading">Briefing Archive</h2>
+        <span class="section-meta" data-archive-count data-total="{{ en_posts | size }}">{{ en_posts | size }} {% if en_posts.size == 1 %}issue{% else %}issues{% endif %}</span>
+      </div>
+
+      {% if en_posts.size > 0 %}
+        <div class="archive-toolbar">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input type="search" class="archive-search" data-archive-search placeholder="Filter by date or keyword (e.g. 2026-12, MCP, LangGraph)..." aria-label="Filter English briefing archive">
+            <button type="button" class="search-clear" data-search-clear aria-label="Clear filter" hidden>×</button>
+          </div>
+          <div class="filter-chips" role="group" aria-label="Quick keyword filters">
+            <button type="button" class="filter-chip is-active" data-filter-chip="">All</button>
+            <button type="button" class="filter-chip" data-filter-chip="mcp">MCP</button>
+            <button type="button" class="filter-chip" data-filter-chip="claude code">Claude Code</button>
+            <button type="button" class="filter-chip" data-filter-chip="langgraph">LangGraph</button>
+            <button type="button" class="filter-chip" data-filter-chip="pydantic-ai">pydantic-ai</button>
+            <button type="button" class="filter-chip" data-filter-chip="cve">CVE</button>
+          </div>
+        </div>
+
+        <div class="archive-grid" data-archive-grid>
+          {% for post in en_posts limit:60 %}
+            {% assign post_date = post.date | date: "%Y-%m-%d" %}
+            {% assign post_excerpt = post.excerpt | strip_html | normalize_whitespace %}
+            {% if post_excerpt == "" %}
+              {% assign post_excerpt = post.content | strip_html | normalize_whitespace %}
+            {% endif %}
+            {% assign post_excerpt = post_excerpt | truncate: 130 %}
+            {% assign post_search = post.content | strip_html | normalize_whitespace | truncate: 480 %}
+            <a class="archive-card"
+               href="{{ post.url | relative_url }}"
+               data-archive-card
+               data-date="{{ post_date }}"
+               data-search="{{ post_date }} {{ post.title | escape }} {{ post_search | escape }}">
+              <div class="archive-card-top">
+                <time class="archive-date" datetime="{{ post_date }}">{{ post_date }}</time>
+                {% if forloop.first %}
+                  <span class="pill pill-accent-soft">Latest</span>
+                {% else %}
+                  <span class="archive-arrow" aria-hidden="true">→</span>
+                {% endif %}
+              </div>
+              <h3 class="archive-title">{{ post.title | default: post_date }}</h3>
+              {% if post_excerpt and post_excerpt != "" %}
+                <p class="archive-excerpt">{{ post_excerpt }}</p>
+              {% endif %}
+            </a>
+          {% endfor %}
+        </div>
+
+        <div class="empty-state" data-archive-empty hidden>
+          <p>No matching briefings found. Try another date or keyword.</p>
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <p>No archived briefings yet.</p>
+        </div>
+      {% endif %}
+    </section>
+
+    <section class="dashboard-section" aria-labelledby="docs-en-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="docs-en-heading">Documentation</h2>
+      </div>
+      <div class="docs-grid">
+        <a class="doc-card" href="{{ '/configuration.html' | relative_url }}">
+          <h3>Configuration Guide</h3>
+          <p>AI providers, information sources, filters, and env substitution</p>
+        </a>
+        <a class="doc-card" href="{{ '/scrapers.html' | relative_url }}">
+          <h3>Source Scrapers</h3>
+          <p>How Horizon collects from GitHub, Hacker News, RSS, and Reddit</p>
+        </a>
+        <a class="doc-card" href="{{ '/scoring.html' | relative_url }}">
+          <h3>Scoring System</h3>
+          <p>AI analysis pipeline and the 0–10 risk scoring rubric</p>
+        </a>
+        <a class="doc-card" href="{{ '/profiles.html' | relative_url }}">
+          <h3>Processing Profiles</h3>
+          <p>Editorial prompts, scoring rubrics, and bilingual templates</p>
+        </a>
+      </div>
+    </section>
+  </div>
+</div>

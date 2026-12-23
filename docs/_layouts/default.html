@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="{% if page.lang == 'en' %}en{% else %}zh-CN{% endif %}"{% if page.lang %} data-page-lang="{{ page.lang }}"{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.title != 'Home' %}{{ page.title | escape }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}">
+  {% include head-custom.html %}
+</head>
+<body class="{% if page.layout == 'home' or page.is_home %}is-home{% elsif page.date %}is-post{% else %}is-doc{% endif %}">
+  <a class="skip-link" href="#main-content" data-zh="跳至正文" data-en="Skip to content">跳至正文</a>
+  {% include header.html %}
+
+  <main id="main-content" class="site-main">
+    {% if page.layout == 'home' or page.is_home %}
+      {{ content }}
+    {% else %}
+      <div class="doc-container">
+        <div class="article-meta-bar">
+          <a class="back-link" href="{{ '/' | relative_url }}">
+            <span aria-hidden="true">←</span>
+            <span data-zh="返回雷达首页" data-en="Back to Radar">返回雷达首页</span>
+          </a>
+          {% if page.date %}
+            <div class="meta-pills">
+              <span class="meta-pill meta-date">{{ page.date | date: "%Y-%m-%d" }}</span>
+              {% if page.lang == 'zh' %}
+                <span class="meta-pill meta-lang">中文版</span>
+                {% assign alt_url = page.url | replace: '-zh.html', '-en.html' | replace: '-zh/', '-en/' %}
+                {% if alt_url != page.url %}
+                  <a class="meta-pill meta-alt-lang" href="{{ alt_url | relative_url }}">Switch to EN →</a>
+                {% endif %}
+              {% elsif page.lang == 'en' %}
+                <span class="meta-pill meta-lang">English</span>
+                {% assign alt_url = page.url | replace: '-en.html', '-zh.html' | replace: '-en/', '-zh/' %}
+                {% if alt_url != page.url %}
+                  <a class="meta-pill meta-alt-lang" href="{{ alt_url | relative_url }}">切换中文 →</a>
+                {% endif %}
+              {% endif %}
+              <span class="meta-pill meta-readtime" id="reading-time" hidden></span>
+            </div>
+          {% else %}
+            <div class="meta-pills">
+              <span class="meta-pill meta-lang" data-zh="文档" data-en="Docs">文档</span>
+              <span class="meta-pill meta-readtime" id="reading-time" hidden></span>
+            </div>
+          {% endif %}
+        </div>
+
+        {% if page.date %}
+          <header class="post-header">
+            <h1 class="post-title">{{ page.title | default: "Daily Security Radar" }}</h1>
+          </header>
+        {% endif %}
+
+        <div class="doc-shell" id="doc-shell">
+          <div class="article-column">
+            <details class="toc-mobile" id="toc-mobile" hidden>
+              <summary class="toc-mobile-summary">
+                <span data-zh="本页目录" data-en="On this page">本页目录</span>
+                <span class="toc-count" id="toc-mobile-count"></span>
+              </summary>
+              <nav class="toc-nav" aria-label="Table of contents" id="toc-mobile-list"></nav>
+            </details>
+
+            <article class="article-body main-content" id="article-body">
+              {{ content }}
+            </article>
+          </div>
+
+          <aside class="toc-rail" id="toc-rail" aria-label="On this page" hidden>
+            <div class="toc-rail-inner">
+              <div class="toc-rail-title" data-zh="本页目录" data-en="On this page">本页目录</div>
+              <nav class="toc-nav" aria-label="Table of contents" id="toc-desktop-list"></nav>
+            </div>
+          </aside>
+        </div>
+      </div>
+    {% endif %}
+  </main>
+
+  {% include footer.html %}
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top" hidden>
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5"/>
+      <path d="M5 12l7-7 7 7"/>
+    </svg>
+  </button>
+</body>
+</html>
